@@ -27,3 +27,15 @@ _Avoid_: Cleared, dismissed, resolved, handled
 **Escalation**:
 Notifying a **Care Receiver**'s **Caregivers** again while an **Incident** stays unacknowledged.
 _Avoid_: Reminder, repeat alert, retry
+
+**Live Session**:
+The period during which a **Care Receiver**'s browser sends **Camera** frames. A **Care Receiver** starts and stops it explicitly.
+_Avoid_: Broadcast, stream, stream session, recording
+
+**Snapshot**:
+A single still image of a **Camera** saved with an **Incident**.
+_Avoid_: Frame, recording, clip
+
+**Offline**:
+The **Camera** state when no frame has arrived for 5 seconds.
+_Avoid_: Disconnected, dead, down

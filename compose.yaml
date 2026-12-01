@@ -1,0 +1,27 @@
+services:
+  web:
+    build: ./web
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      VISION_WS_URL: ws://vision:8000/ws
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      NODE_ENV: production
+      TZ: ${TZ:-Asia/Jakarta}
+    volumes:
+      - panjul-data:/data
+    ports:
+      - "3000"
+    depends_on:
+      - vision
+
+  vision:
+    build: ./vision
+    environment:
+      VISION_PORT: 8000
+    expose:
+      - "8000"
+
+volumes:
+  panjul-data:
